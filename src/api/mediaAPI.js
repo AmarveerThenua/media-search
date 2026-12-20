@@ -6,7 +6,7 @@ const PIXABAY_KEY = import.meta.env.VITE_PIXABAY_KEY
 
 export async function fetchPhotos(query = 'cat') {
     const res = await axios.get("https://api.unsplash.com/search/photos", {
-        params: { query, page: 1, per_page:30 },
+        params: { query, page: 1, per_page: 30 },
         headers: { Authorization: `Client-ID ${UNSPLACE_KEY}` }
     })
 

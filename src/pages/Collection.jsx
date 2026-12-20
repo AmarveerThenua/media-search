@@ -7,12 +7,20 @@ import Navbar from "../components/Navbar";
 const Collection = () => {
   const collectionData = useSelector((state) => state.collection.items);
   const dispatch = useDispatch();
+
   const removeOutCollection = (item) => {
-    dispatch(removeCollection(item));
+    dispatch(
+      removeCollection({
+        id: item.id,
+        type: item.type,
+      }),
+    );
   };
+  
   const clearCollectionData = () => {
     dispatch(clearCollection());
   };
+
   return (
     <>
       <Navbar />

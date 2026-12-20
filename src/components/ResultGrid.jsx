@@ -70,7 +70,7 @@ const ResultGrid = () => {
   return (
     <div className="flex justify-evenly flex-wrap lg:gap-7 gap-1 md:2 pb-10 px-2 ">
       {result.map((item) => (
-        <ResultCard key={item.id} item={item} />
+        <ResultCard key={`${item.type}-${item.id}`} item={item} />
       ))}
     </div>
   );
