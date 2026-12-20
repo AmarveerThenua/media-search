@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+:root {
+  --c1: rgb(70, 136, 189);
+}
