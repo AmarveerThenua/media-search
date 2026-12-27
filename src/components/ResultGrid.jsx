@@ -7,19 +7,26 @@ import {
   setLoading,
 } from "../redux/features/searchSlice";
 import ResultCard from "./ResultCard";
+
 const ResultGrid = () => {
   const { query, activeTab, result, loading, error } = useSelector(
     (store) => store.search,
   );
+
   const dispatch = useDispatch();
+
   useEffect(() => {
     async function getMedia() {
       if (!query.trim()) return;
+
       let data = [];
+
       try {
         dispatch(setLoading());
+
         if (activeTab === "photos") {
           const res = await fetchPhotos(query);
+
           data = res.map((item) => ({
             id: item.id,
             type: "photo",
@@ -29,6 +36,7 @@ const ResultGrid = () => {
             url: item.links.html,
           }));
         }
+
         if (activeTab === "videos") {
           const res = await fetchVideos(query);
 
@@ -41,9 +49,10 @@ const ResultGrid = () => {
             url: item.pageURL,
           }));
         }
+
         if (activeTab === "GIFs") {
           const res = await fetchGIFs(query);
-          console.log(res);
+
           data = res.map((item) => ({
             id: item.id,
             type: "GIF",
@@ -54,21 +63,33 @@ const ResultGrid = () => {
           }));
         }
       } catch (err) {
-        dispatch(setError(err));
+        dispatch(setError(err.message || "Something went wrong"));
       }
+
       dispatch(setResults(data));
     }
+
     getMedia();
-  }, [activeTab, query]);
-  if (loading)
+  }, [activeTab, query, dispatch]);
+
+  if (loading) {
     return (
-      <div className=" min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="h-12 w-12 border-4 border-gray-500 border-t-blue-600 rounded-full animate-spin"></div>
       </div>
     );
-  if (loading) return <h1>Loading...</h1>;
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-60 flex items-center justify-center text-red-500">
+        {error}
+      </div>
+    );
+  }
+
   return (
-    <div className="flex justify-evenly flex-wrap lg:gap-7 gap-1 md:2 pb-10 px-2 ">
+    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 md:gap-5 pb-10 px-3">
       {result.map((item) => (
         <ResultCard key={`${item.type}-${item.id}`} item={item} />
       ))}

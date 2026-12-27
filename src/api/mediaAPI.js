@@ -1,8 +1,8 @@
 import axios from "axios"
 
-const UNSPLACE_KEY = import.meta.env.VITE_UNSPLACE_KEY
-const GIPHY_KEY = import.meta.env.VITE_GIPHY_KEY
-const PIXABAY_KEY = import.meta.env.VITE_PIXABAY_KEY
+const UNSPLACE_KEY =import.meta.env.VITE_UNSPLACE_KEY
+const GIPHY_KEY =import.meta.env.VITE_GIPHY_KEY
+const PIXABAY_KEY =import.meta.env.VITE_PIXABAY_KEY
 
 export async function fetchPhotos(query = 'cat') {
     const res = await axios.get("https://api.unsplash.com/search/photos", {
