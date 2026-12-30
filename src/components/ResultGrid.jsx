@@ -87,7 +87,14 @@ const ResultGrid = () => {
       </div>
     );
   }
-
+  if (!result || result.length === 0) {
+    return (
+      <div className="min-h-60 flex flex-col items-center justify-center text-gray-500">
+        <h2 className="text-xl font-semibold">No results found</h2>
+        <p className="text-sm mt-2">Search anything to explore photos, GIFs and videos!</p>
+      </div>
+    );
+  }
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 md:gap-5 pb-10 px-3">
       {result.map((item) => (

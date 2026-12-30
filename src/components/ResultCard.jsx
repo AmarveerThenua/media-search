@@ -9,7 +9,7 @@ const ResultCard = ({ item }) => {
   };
 
   return (
-    <div className="relative w-full aspect-[3/4] border border-gray-400 overflow-hidden rounded-lg group">
+    <div className="relative w-full aspect-3/4 border border-gray-400 overflow-hidden rounded-lg group">
       <div className="h-full w-full">
         {item.type === "photo" && (
           <img
