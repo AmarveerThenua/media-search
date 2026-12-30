@@ -23,6 +23,19 @@ const ResultGrid = () => {
 
       try {
         dispatch(setLoading());
+        
+        if (activeTab === "GIFs") {
+          const res = await fetchGIFs(query);
+
+          data = res.map((item) => ({
+            id: item.id,
+            type: "GIF",
+            title: item.title || "GIF",
+            thumbnail: item.embed_url,
+            src: item.images.downsized_large,
+            url: item.url,
+          }));
+        }
 
         if (activeTab === "photos") {
           const res = await fetchPhotos(query);
@@ -50,18 +63,7 @@ const ResultGrid = () => {
           }));
         }
 
-        if (activeTab === "GIFs") {
-          const res = await fetchGIFs(query);
 
-          data = res.map((item) => ({
-            id: item.id,
-            type: "GIF",
-            title: item.title || "GIF",
-            thumbnail: item.embed_url,
-            src: item.images.downsized_large,
-            url: item.url,
-          }));
-        }
       } catch (err) {
         dispatch(setError(err.message || "Something went wrong"));
       }
